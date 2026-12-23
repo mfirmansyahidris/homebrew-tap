@@ -1,8 +1,8 @@
 # Scripts/bundle-app.sh fills in the version and the SHA-256 of the DMG and writes the
 # result to build/dist/gubox.rb, ready for the Homebrew tap.
 cask "gubox" do
-  version "0.1.0"
-  sha256 "3455b0b16f87c99a5ea248260be7dad73d205aa41e815e7199ad8cc51afdf557"
+  version "0.2.0"
+  sha256 "d97f9af4bff73b086adce97adbdf1723f2799169ed3066386dbd0f97dac7f585"
 
   url "https://github.com/mfirmansyahidris/gubox/releases/download/v#{version}/gubox-#{version}.dmg"
   name "guBOX"
@@ -22,7 +22,7 @@ cask "gubox" do
     "io.github.mfirmansyahidris.gubox.scroll",
   ]
 
-  # The features the dashboard added. Not in `uninstall`, which also runs on every upgrade.
+  # The three apps are from guBOX 0.1.0, which installed its features next to itself.
   zap trash: [
     "#{appdir}/guBOX Menu Bar.app",
     "#{appdir}/guBOX Notch.app",
