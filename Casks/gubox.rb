@@ -1,8 +1,8 @@
 # Scripts/bundle-app.sh fills in the version and the SHA-256 of the DMG and writes the
 # result to build/dist/gubox.rb, ready for the Homebrew tap.
 cask "gubox" do
-  version "0.6.0"
-  sha256 "6e3260a3a69ada90fed5b188be4c2734c2a37df7a51b493356e581d1a2155e22"
+  version "0.7.0"
+  sha256 "ba1146630006d307b86f947e1a820cd4b8024626f13abe7608314585ea9752af"
 
   url "https://github.com/mfirmansyahidris/gubox/releases/download/v#{version}/gubox-#{version}.dmg"
   name "guBOX"
@@ -20,14 +20,17 @@ cask "gubox" do
     "io.github.mfirmansyahidris.gubox.bar",
     "io.github.mfirmansyahidris.gubox.notch",
     "io.github.mfirmansyahidris.gubox.scroll",
+    "io.github.mfirmansyahidris.gubox.voice",
   ]
 
   # The three apps are from guBOX 0.1.0, which installed its features next to itself.
-  zap trash: [
+  zap delete: "/Library/Audio/Plug-Ins/HAL/guBOX Mic.driver",
+      trash:  [
     "#{appdir}/guBOX Menu Bar.app",
     "#{appdir}/guBOX Notch.app",
     "#{appdir}/guBOX Scroll.app",
     "~/Library/Application Support/guBOX Notch",
+    "~/Library/Application Support/guBOX Voice",
     "~/Library/Application Support/guBOX",
     "~/Library/Caches/io.github.mfirmansyahidris.gubox",
     "~/Library/HTTPStorages/io.github.mfirmansyahidris.gubox",
@@ -35,6 +38,7 @@ cask "gubox" do
     "~/Library/Preferences/io.github.mfirmansyahidris.gubox.notch.plist",
     "~/Library/Preferences/io.github.mfirmansyahidris.gubox.plist",
     "~/Library/Preferences/io.github.mfirmansyahidris.gubox.scroll.plist",
+    "~/Library/Preferences/io.github.mfirmansyahidris.gubox.voice.plist",
     "~/Library/Saved Application State/io.github.mfirmansyahidris.gubox.savedState",
   ]
 end
