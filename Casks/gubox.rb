@@ -1,8 +1,8 @@
 # Scripts/bundle-app.sh fills in the version and the SHA-256 of the DMG and writes the
 # result to build/dist/gubox.rb, ready for the Homebrew tap.
 cask "gubox" do
-  version "0.7.0"
-  sha256 "ba1146630006d307b86f947e1a820cd4b8024626f13abe7608314585ea9752af"
+  version "0.7.1"
+  sha256 "e2c07a8f6a5c62a8c5d7fcf87abfb8c7a4d9cc7009c6d4b880c8c7cda60fbee8"
 
   url "https://github.com/mfirmansyahidris/gubox/releases/download/v#{version}/gubox-#{version}.dmg"
   name "guBOX"
